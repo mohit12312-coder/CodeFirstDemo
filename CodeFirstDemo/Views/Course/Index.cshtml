@@ -1,0 +1,54 @@
+@model IEnumerable<CodeFirstDemo.Models.Course>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1 class="p-2 bg-primary">List of student</h1>
+
+<p>
+    <a class="btn btn-success"asp-action="Create">Create New</a>
+</p>
+@if (TempData["Message"]!=null)
+{
+    <div class="alert theme-warning my-3" role="alert">
+        <p>Message, @TempData["Message"]</p>
+        <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+<table class="table table-primary table-striped">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.CourseName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CourseDuration)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CourseFee)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.CourseName)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.CourseDuration)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.CourseFee)
+            </td>
+            <td>
+                <a class="btn btn-warning"asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                <a class="btn btn-info"asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                <a class="btn btn-denger"asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

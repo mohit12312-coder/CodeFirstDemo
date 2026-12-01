@@ -1,0 +1,38 @@
+@model CodeFirstDemo.Models.Course
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1 class="p-2 bg-primary">Details of Course</h1>
+
+<div class="bg-body-secondary p-3">
+    <h4>Course Information</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.CourseName)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.CourseName)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.CourseDuration)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.CourseDuration)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.CourseFee)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.CourseFee)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a class="btn btn-warning mt-2" asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
+    <a class="btn btn-primary mt-2" asp-action="Index">Back to List</a>
+</div>
